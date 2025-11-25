@@ -1,11 +1,9 @@
-# Digital-Wallet
-
+﻿Digital-Wallet
 A fully functional FinTech banking backend built using .NET 9, following Clean Architecture / Onion Architecture, with secure authentication, wallet management, transactions, caching, and admin features.
 
 This project simulates real-world digital banking operations such as wallet creation, balance inquiries, money transfer, transaction history, admin controls, and more.
 
-🚀 Features
-👤 Authentication & Authorization
+🚀 Features 👤 Authentication & Authorization
 
 User registration & login using JWT
 
@@ -89,8 +87,7 @@ Transaction logic
 
 Cache behavior
 
-🧱 Technologies Used
-Backend
+🧱 Technologies Used Backend
 
 .NET 9 Web API
 
@@ -134,55 +131,43 @@ EF Core InMemory Provider
 
 Follow the steps to run the project locally.
 
-1️⃣ Clone the repository
-git clone https://github.com/<your-username>/<your-repo>.git
-cd <your-repo>
+1️⃣ Clone the repository git clone https://github.com//.git cd
 
-2️⃣ Install Dependencies
-dotnet restore
+2️⃣ Install Dependencies dotnet restore
 
-3️⃣ Apply Migrations
-dotnet ef database update
+3️⃣ Apply Migrations dotnet ef database update
 
-4️⃣ Run the Application
-dotnet run
-
+4️⃣ Run the Application dotnet run
 
 Then navigate to:
 
-https://localhost:<port>/swagger
-
+https://localhost:/swagger
 
 Swagger is fully enabled for testing.
 
 📌 API Endpoints Overview
 
-👤 Authentication
-Method	Endpoint	Description
-POST	/api/auth/register	Register new user
+👤 Authentication Method Endpoint Description POST /api/auth/register Register new user
 
-POST	/api/auth/login	Login & receive JWT
+POST /api/auth/login Login & receive JWT
 
-POST	/api/auth/refresh-token	Refresh expired token
+POST /api/auth/refresh-token Refresh expired token
 
-💳 Wallet
-Method	Endpoint	Description
-GET	/api/wallet/balance	Get user balance
+💳 Wallet Method Endpoint Description GET /api/wallet/balance Get user balance
 
-POST	/api/wallet/add	Add money to wallet
+POST /api/wallet/add Add money to wallet
 
-POST	/api/wallet/transfer	Transfer money to another user
+POST /api/wallet/transfer Transfer money to another user
 
-GET	/api/wallet/transactions	Transaction history
+GET /api/wallet/transactions Transaction history
 
-🛑 Admin
-Method	Endpoint	Description
+🛑 Admin Method Endpoint Description
 
-GET	/api/admin/users	List users
+GET /api/admin/users List users
 
-GET	/api/admin/user/{id}/transactions	Get user transactions
+GET /api/admin/user/{id}/transactions Get user transactions
 
-GET	/api/admin/user/{id}/wallet	Get user wallet details
+GET /api/admin/user/{id}/wallet Get user wallet details
 
 🛡️ Security Highlights
 
@@ -198,6 +183,3 @@ Protection from replay attacks on transactions
 
 Daily & Monthly transfer limits
 
-Sensitive data stored in User Secrets / Environment Variables
-📌 A full ERD diagram for your database
-📌 A Postman collection for all endpoints

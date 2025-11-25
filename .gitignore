@@ -1,11 +1,12 @@
-appsettings.json
-appsettings.Development.json
-appsettings.Production.json
-appsettings.*.json
+**/appsettings.json
+**/appsettings.Development.json
+**/appsettings.Production.json
+**/appsettings.*.json
+!**/appsettings.Template.json
 
 secrets.json
 
 *.env
 .env
 
-.vs/ 
+.vs/
