@@ -1,0 +1,60 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.12.35527.113
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Digital-Wallet", "Digital-Wallet\Digital-Wallet.csproj", "{AB5C9108-6DD5-4BD0-8EB2-73E71C4BF7A6}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "src", "src", "{FBD8AA41-F19F-4CEA-8C93-4413E0FB72C8}"
+	ProjectSection(SolutionItems) = preProject
+		.gitignore = .gitignore
+	EndProjectSection
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Infrastructure", "Infrastructure\Infrastructure.csproj", "{25064B5B-E7DE-40B6-981B-55CF78043983}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Domain", "Domain\Domain.csproj", "{C531AAF2-F007-41FE-89C7-2686C6C8B091}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Application", "Application\Application.csproj", "{A664B733-33A4-422D-92C7-5DB122032B86}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Tests", "Tests\Tests.csproj", "{E16E6919-E6BF-48C4-B16E-65F68ECDB414}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{AB5C9108-6DD5-4BD0-8EB2-73E71C4BF7A6}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{AB5C9108-6DD5-4BD0-8EB2-73E71C4BF7A6}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{AB5C9108-6DD5-4BD0-8EB2-73E71C4BF7A6}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{AB5C9108-6DD5-4BD0-8EB2-73E71C4BF7A6}.Release|Any CPU.Build.0 = Release|Any CPU
+		{25064B5B-E7DE-40B6-981B-55CF78043983}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{25064B5B-E7DE-40B6-981B-55CF78043983}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{25064B5B-E7DE-40B6-981B-55CF78043983}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{25064B5B-E7DE-40B6-981B-55CF78043983}.Release|Any CPU.Build.0 = Release|Any CPU
+		{C531AAF2-F007-41FE-89C7-2686C6C8B091}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{C531AAF2-F007-41FE-89C7-2686C6C8B091}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{C531AAF2-F007-41FE-89C7-2686C6C8B091}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{C531AAF2-F007-41FE-89C7-2686C6C8B091}.Release|Any CPU.Build.0 = Release|Any CPU
+		{A664B733-33A4-422D-92C7-5DB122032B86}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{A664B733-33A4-422D-92C7-5DB122032B86}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{A664B733-33A4-422D-92C7-5DB122032B86}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{A664B733-33A4-422D-92C7-5DB122032B86}.Release|Any CPU.Build.0 = Release|Any CPU
+		{E16E6919-E6BF-48C4-B16E-65F68ECDB414}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{E16E6919-E6BF-48C4-B16E-65F68ECDB414}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{E16E6919-E6BF-48C4-B16E-65F68ECDB414}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{E16E6919-E6BF-48C4-B16E-65F68ECDB414}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(NestedProjects) = preSolution
+		{AB5C9108-6DD5-4BD0-8EB2-73E71C4BF7A6} = {FBD8AA41-F19F-4CEA-8C93-4413E0FB72C8}
+		{25064B5B-E7DE-40B6-981B-55CF78043983} = {FBD8AA41-F19F-4CEA-8C93-4413E0FB72C8}
+		{C531AAF2-F007-41FE-89C7-2686C6C8B091} = {FBD8AA41-F19F-4CEA-8C93-4413E0FB72C8}
+		{A664B733-33A4-422D-92C7-5DB122032B86} = {FBD8AA41-F19F-4CEA-8C93-4413E0FB72C8}
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {F0631079-40F0-4591-9738-FF94C98DB01E}
+	EndGlobalSection
+EndGlobal

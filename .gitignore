@@ -1,0 +1,11 @@
+appsettings.json
+appsettings.Development.json
+appsettings.Production.json
+appsettings.*.json
+
+secrets.json
+
+*.env
+.env
+
+.vs/ 

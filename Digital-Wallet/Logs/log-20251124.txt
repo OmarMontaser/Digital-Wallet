@@ -1,0 +1,38 @@
+2025-11-24 22:08:50.845 +02:00 [WRN] No store type was specified for the decimal property 'Balance' on entity type 'Wallet'. This will cause values to be silently truncated if they do not fit in the default precision and scale. Explicitly specify the SQL server column type that can accommodate all the values in 'OnModelCreating' using 'HasColumnType', specify precision and scale using 'HasPrecision', or configure a value converter using 'HasConversion'.
+2025-11-24 22:08:50.903 +02:00 [WRN] No store type was specified for the decimal property 'Amount' on entity type 'WalletTransaction'. This will cause values to be silently truncated if they do not fit in the default precision and scale. Explicitly specify the SQL server column type that can accommodate all the values in 'OnModelCreating' using 'HasColumnType', specify precision and scale using 'HasPrecision', or configure a value converter using 'HasConversion'.
+2025-11-24 22:08:52.070 +02:00 [INF] Executed DbCommand (73ms) [Parameters=[@__normalizedName_0='?' (Size = 256)], CommandType='"Text"', CommandTimeout='30']
+SELECT TOP(1) [a].[Id], [a].[ConcurrencyStamp], [a].[Name], [a].[NormalizedName]
+FROM [AspNetRoles] AS [a]
+WHERE [a].[NormalizedName] = @__normalizedName_0
+2025-11-24 22:08:52.182 +02:00 [INF] Executed DbCommand (8ms) [Parameters=[@__normalizedEmail_0='?' (Size = 256)], CommandType='"Text"', CommandTimeout='30']
+SELECT TOP(2) [a].[Id], [a].[AccessFailedCount], [a].[ConcurrencyStamp], [a].[Email], [a].[EmailConfirmed], [a].[FirstName], [a].[IsActivate], [a].[LastName], [a].[LockoutEnabled], [a].[LockoutEnd], [a].[NormalizedEmail], [a].[NormalizedUserName], [a].[PasswordHash], [a].[PhoneNumber], [a].[PhoneNumberConfirmed], [a].[SecurityStamp], [a].[TwoFactorEnabled], [a].[UserName]
+FROM [AspNetUsers] AS [a]
+WHERE [a].[NormalizedEmail] = @__normalizedEmail_0
+2025-11-24 22:08:52.411 +02:00 [INF] User profile is available. Using 'C:\Users\omarm\AppData\Local\ASP.NET\DataProtection-Keys' as key repository and Windows DPAPI to encrypt keys at rest.
+2025-11-24 22:08:52.801 +02:00 [INF] Now listening on: https://localhost:7145
+2025-11-24 22:08:52.803 +02:00 [INF] Now listening on: http://localhost:5200
+2025-11-24 22:08:52.856 +02:00 [INF] Application started. Press Ctrl+C to shut down.
+2025-11-24 22:08:52.857 +02:00 [INF] Hosting environment: Development
+2025-11-24 22:08:52.859 +02:00 [INF] Content root path: C:\Users\omarm\OneDrive\Desktop\Digital-Wallet\Digital-Wallet
+2025-11-24 22:08:53.569 +02:00 [INF] Request starting HTTP/2 GET https://localhost:7145/swagger/index.html - null null
+2025-11-24 22:08:53.837 +02:00 [INF] Request finished HTTP/2 GET https://localhost:7145/swagger/index.html - 200 null text/html;charset=utf-8 275.5531ms
+2025-11-24 22:08:53.851 +02:00 [INF] Request starting HTTP/2 GET https://localhost:7145/swagger/index.css - null null
+2025-11-24 22:08:53.851 +02:00 [INF] Request starting HTTP/2 GET https://localhost:7145/swagger/swagger-ui-standalone-preset.js - null null
+2025-11-24 22:08:53.852 +02:00 [INF] Request starting HTTP/2 GET https://localhost:7145/_framework/aspnetcore-browser-refresh.js - null null
+2025-11-24 22:08:53.851 +02:00 [INF] Request starting HTTP/2 GET https://localhost:7145/swagger/swagger-ui-bundle.js - null null
+2025-11-24 22:08:53.851 +02:00 [INF] Request starting HTTP/2 GET https://localhost:7145/swagger/index.js - null null
+2025-11-24 22:08:53.851 +02:00 [INF] Request starting HTTP/2 GET https://localhost:7145/swagger/swagger-ui.css - null null
+2025-11-24 22:08:53.887 +02:00 [INF] Request finished HTTP/2 GET https://localhost:7145/swagger/index.css - 200 152 text/css 35.7275ms
+2025-11-24 22:08:53.893 +02:00 [INF] Request finished HTTP/2 GET https://localhost:7145/swagger/index.js - 200 null application/javascript;charset=utf-8 41.8466ms
+2025-11-24 22:08:53.919 +02:00 [INF] Request finished HTTP/2 GET https://localhost:7145/_framework/aspnetcore-browser-refresh.js - 200 16513 application/javascript; charset=utf-8 67.0506ms
+2025-11-24 22:08:53.919 +02:00 [INF] Request finished HTTP/2 GET https://localhost:7145/swagger/swagger-ui.css - 200 23647 text/css 68.2993ms
+2025-11-24 22:08:53.919 +02:00 [INF] Request finished HTTP/2 GET https://localhost:7145/swagger/swagger-ui-standalone-preset.js - 200 77352 text/javascript 67.7218ms
+2025-11-24 22:08:53.939 +02:00 [INF] Request starting HTTP/2 GET https://localhost:7145/_vs/browserLink - null null
+2025-11-24 22:08:53.944 +02:00 [INF] Request finished HTTP/2 GET https://localhost:7145/swagger/swagger-ui-bundle.js - 200 424765 text/javascript 92.3736ms
+2025-11-24 22:08:54.025 +02:00 [INF] Request finished HTTP/2 GET https://localhost:7145/_vs/browserLink - 200 null text/javascript; charset=UTF-8 86.0223ms
+2025-11-24 22:08:54.226 +02:00 [INF] Request starting HTTP/2 GET https://localhost:7145/openapi/v1.json - null null
+2025-11-24 22:08:54.291 +02:00 [INF] Request starting HTTP/2 GET https://localhost:7145/swagger/favicon-32x32.png - null null
+2025-11-24 22:08:54.312 +02:00 [INF] Request finished HTTP/2 GET https://localhost:7145/swagger/favicon-32x32.png - 200 628 image/png 20.6293ms
+2025-11-24 22:08:54.354 +02:00 [INF] Executing endpoint 'HTTP: GET /openapi/{documentName}.json'
+2025-11-24 22:08:54.556 +02:00 [INF] Executed endpoint 'HTTP: GET /openapi/{documentName}.json'
+2025-11-24 22:08:54.559 +02:00 [INF] Request finished HTTP/2 GET https://localhost:7145/openapi/v1.json - 200 null application/json;charset=utf-8 332.6015ms

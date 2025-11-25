@@ -1,0 +1,359 @@
+2025-10-12 19:05:56.251 +03:00 [WRN] No store type was specified for the decimal property 'Balance' on entity type 'Wallet'. This will cause values to be silently truncated if they do not fit in the default precision and scale. Explicitly specify the SQL server column type that can accommodate all the values in 'OnModelCreating' using 'HasColumnType', specify precision and scale using 'HasPrecision', or configure a value converter using 'HasConversion'.
+2025-10-12 19:05:56.287 +03:00 [WRN] No store type was specified for the decimal property 'Amount' on entity type 'WalletTransaction'. This will cause values to be silently truncated if they do not fit in the default precision and scale. Explicitly specify the SQL server column type that can accommodate all the values in 'OnModelCreating' using 'HasColumnType', specify precision and scale using 'HasPrecision', or configure a value converter using 'HasConversion'.
+2025-10-12 19:06:36.675 +03:00 [WRN] No store type was specified for the decimal property 'Balance' on entity type 'Wallet'. This will cause values to be silently truncated if they do not fit in the default precision and scale. Explicitly specify the SQL server column type that can accommodate all the values in 'OnModelCreating' using 'HasColumnType', specify precision and scale using 'HasPrecision', or configure a value converter using 'HasConversion'.
+2025-10-12 19:06:36.710 +03:00 [WRN] No store type was specified for the decimal property 'Amount' on entity type 'WalletTransaction'. This will cause values to be silently truncated if they do not fit in the default precision and scale. Explicitly specify the SQL server column type that can accommodate all the values in 'OnModelCreating' using 'HasColumnType', specify precision and scale using 'HasPrecision', or configure a value converter using 'HasConversion'.
+2025-10-12 19:06:37.104 +03:00 [INF] Executed DbCommand (13ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT 1
+2025-10-12 19:06:37.114 +03:00 [INF] Acquiring an exclusive lock for migration application. See https://aka.ms/efcore-docs-migrations-lock for more information if this takes too long.
+2025-10-12 19:06:37.135 +03:00 [INF] Executed DbCommand (19ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+DECLARE @result int;
+EXEC @result = sp_getapplock @Resource = '__EFMigrationsLock', @LockOwner = 'Session', @LockMode = 'Exclusive';
+SELECT @result
+2025-10-12 19:06:37.196 +03:00 [INF] Executed DbCommand (6ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+IF OBJECT_ID(N'[__EFMigrationsHistory]') IS NULL
+BEGIN
+    CREATE TABLE [__EFMigrationsHistory] (
+        [MigrationId] nvarchar(150) NOT NULL,
+        [ProductVersion] nvarchar(32) NOT NULL,
+        CONSTRAINT [PK___EFMigrationsHistory] PRIMARY KEY ([MigrationId])
+    );
+END;
+2025-10-12 19:06:37.204 +03:00 [INF] Executed DbCommand (0ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT 1
+2025-10-12 19:06:37.205 +03:00 [INF] Executed DbCommand (0ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT OBJECT_ID(N'[__EFMigrationsHistory]');
+2025-10-12 19:06:37.214 +03:00 [INF] Executed DbCommand (8ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT [MigrationId], [ProductVersion]
+FROM [__EFMigrationsHistory]
+ORDER BY [MigrationId];
+2025-10-12 19:06:37.221 +03:00 [INF] Applying migration '20251012160556_AddTransactionTypeInWalletTransaction'.
+2025-10-12 19:06:37.299 +03:00 [ERR] Failed executing DbCommand (59ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+DECLARE @var sysname;
+SELECT @var = [d].[name]
+FROM [sys].[default_constraints] [d]
+INNER JOIN [sys].[columns] [c] ON [d].[parent_column_id] = [c].[column_id] AND [d].[parent_object_id] = [c].[object_id]
+WHERE ([d].[parent_object_id] = OBJECT_ID(N'[WalletTransactions]') AND [c].[name] = N'Type');
+IF @var IS NOT NULL EXEC(N'ALTER TABLE [WalletTransactions] DROP CONSTRAINT [' + @var + '];');
+ALTER TABLE [WalletTransactions] ALTER COLUMN [Type] int NOT NULL;
+2025-10-12 19:08:08.071 +03:00 [WRN] No store type was specified for the decimal property 'Balance' on entity type 'Wallet'. This will cause values to be silently truncated if they do not fit in the default precision and scale. Explicitly specify the SQL server column type that can accommodate all the values in 'OnModelCreating' using 'HasColumnType', specify precision and scale using 'HasPrecision', or configure a value converter using 'HasConversion'.
+2025-10-12 19:08:08.103 +03:00 [WRN] No store type was specified for the decimal property 'Amount' on entity type 'WalletTransaction'. This will cause values to be silently truncated if they do not fit in the default precision and scale. Explicitly specify the SQL server column type that can accommodate all the values in 'OnModelCreating' using 'HasColumnType', specify precision and scale using 'HasPrecision', or configure a value converter using 'HasConversion'.
+2025-10-12 19:08:08.447 +03:00 [INF] Executed DbCommand (13ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT 1
+2025-10-12 19:08:08.457 +03:00 [INF] Acquiring an exclusive lock for migration application. See https://aka.ms/efcore-docs-migrations-lock for more information if this takes too long.
+2025-10-12 19:08:08.476 +03:00 [INF] Executed DbCommand (17ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+DECLARE @result int;
+EXEC @result = sp_getapplock @Resource = '__EFMigrationsLock', @LockOwner = 'Session', @LockMode = 'Exclusive';
+SELECT @result
+2025-10-12 19:08:08.533 +03:00 [INF] Executed DbCommand (2ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+IF OBJECT_ID(N'[__EFMigrationsHistory]') IS NULL
+BEGIN
+    CREATE TABLE [__EFMigrationsHistory] (
+        [MigrationId] nvarchar(150) NOT NULL,
+        [ProductVersion] nvarchar(32) NOT NULL,
+        CONSTRAINT [PK___EFMigrationsHistory] PRIMARY KEY ([MigrationId])
+    );
+END;
+2025-10-12 19:08:08.539 +03:00 [INF] Executed DbCommand (0ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT 1
+2025-10-12 19:08:08.540 +03:00 [INF] Executed DbCommand (0ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT OBJECT_ID(N'[__EFMigrationsHistory]');
+2025-10-12 19:08:08.545 +03:00 [INF] Executed DbCommand (4ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT [MigrationId], [ProductVersion]
+FROM [__EFMigrationsHistory]
+ORDER BY [MigrationId];
+2025-10-12 19:08:08.552 +03:00 [INF] Applying migration '20251012160556_AddTransactionTypeInWalletTransaction'.
+2025-10-12 19:08:08.611 +03:00 [ERR] Failed executing DbCommand (40ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+DECLARE @var sysname;
+SELECT @var = [d].[name]
+FROM [sys].[default_constraints] [d]
+INNER JOIN [sys].[columns] [c] ON [d].[parent_column_id] = [c].[column_id] AND [d].[parent_object_id] = [c].[object_id]
+WHERE ([d].[parent_object_id] = OBJECT_ID(N'[WalletTransactions]') AND [c].[name] = N'Type');
+IF @var IS NOT NULL EXEC(N'ALTER TABLE [WalletTransactions] DROP CONSTRAINT [' + @var + '];');
+ALTER TABLE [WalletTransactions] ALTER COLUMN [Type] nvarchar NOT NULL;
+2025-10-12 19:08:49.751 +03:00 [WRN] No store type was specified for the decimal property 'Balance' on entity type 'Wallet'. This will cause values to be silently truncated if they do not fit in the default precision and scale. Explicitly specify the SQL server column type that can accommodate all the values in 'OnModelCreating' using 'HasColumnType', specify precision and scale using 'HasPrecision', or configure a value converter using 'HasConversion'.
+2025-10-12 19:08:49.785 +03:00 [WRN] No store type was specified for the decimal property 'Amount' on entity type 'WalletTransaction'. This will cause values to be silently truncated if they do not fit in the default precision and scale. Explicitly specify the SQL server column type that can accommodate all the values in 'OnModelCreating' using 'HasColumnType', specify precision and scale using 'HasPrecision', or configure a value converter using 'HasConversion'.
+2025-10-12 19:08:50.122 +03:00 [INF] Executed DbCommand (12ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT 1
+2025-10-12 19:08:50.132 +03:00 [INF] Acquiring an exclusive lock for migration application. See https://aka.ms/efcore-docs-migrations-lock for more information if this takes too long.
+2025-10-12 19:08:50.152 +03:00 [INF] Executed DbCommand (18ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+DECLARE @result int;
+EXEC @result = sp_getapplock @Resource = '__EFMigrationsLock', @LockOwner = 'Session', @LockMode = 'Exclusive';
+SELECT @result
+2025-10-12 19:08:50.207 +03:00 [INF] Executed DbCommand (1ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+IF OBJECT_ID(N'[__EFMigrationsHistory]') IS NULL
+BEGIN
+    CREATE TABLE [__EFMigrationsHistory] (
+        [MigrationId] nvarchar(150) NOT NULL,
+        [ProductVersion] nvarchar(32) NOT NULL,
+        CONSTRAINT [PK___EFMigrationsHistory] PRIMARY KEY ([MigrationId])
+    );
+END;
+2025-10-12 19:08:50.214 +03:00 [INF] Executed DbCommand (0ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT 1
+2025-10-12 19:08:50.215 +03:00 [INF] Executed DbCommand (0ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT OBJECT_ID(N'[__EFMigrationsHistory]');
+2025-10-12 19:08:50.221 +03:00 [INF] Executed DbCommand (4ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT [MigrationId], [ProductVersion]
+FROM [__EFMigrationsHistory]
+ORDER BY [MigrationId];
+2025-10-12 19:08:50.229 +03:00 [INF] Applying migration '20251012160556_AddTransactionTypeInWalletTransaction'.
+2025-10-12 19:08:50.294 +03:00 [ERR] Failed executing DbCommand (43ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+DECLARE @var sysname;
+SELECT @var = [d].[name]
+FROM [sys].[default_constraints] [d]
+INNER JOIN [sys].[columns] [c] ON [d].[parent_column_id] = [c].[column_id] AND [d].[parent_object_id] = [c].[object_id]
+WHERE ([d].[parent_object_id] = OBJECT_ID(N'[WalletTransactions]') AND [c].[name] = N'Type');
+IF @var IS NOT NULL EXEC(N'ALTER TABLE [WalletTransactions] DROP CONSTRAINT [' + @var + '];');
+ALTER TABLE [WalletTransactions] ALTER COLUMN [Type] nvarchar NOT NULL;
+2025-10-12 19:09:08.492 +03:00 [WRN] No store type was specified for the decimal property 'Balance' on entity type 'Wallet'. This will cause values to be silently truncated if they do not fit in the default precision and scale. Explicitly specify the SQL server column type that can accommodate all the values in 'OnModelCreating' using 'HasColumnType', specify precision and scale using 'HasPrecision', or configure a value converter using 'HasConversion'.
+2025-10-12 19:09:08.535 +03:00 [WRN] No store type was specified for the decimal property 'Amount' on entity type 'WalletTransaction'. This will cause values to be silently truncated if they do not fit in the default precision and scale. Explicitly specify the SQL server column type that can accommodate all the values in 'OnModelCreating' using 'HasColumnType', specify precision and scale using 'HasPrecision', or configure a value converter using 'HasConversion'.
+2025-10-12 19:09:08.894 +03:00 [INF] Executed DbCommand (12ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT 1
+2025-10-12 19:09:08.905 +03:00 [INF] Acquiring an exclusive lock for migration application. See https://aka.ms/efcore-docs-migrations-lock for more information if this takes too long.
+2025-10-12 19:09:08.921 +03:00 [INF] Executed DbCommand (13ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+DECLARE @result int;
+EXEC @result = sp_getapplock @Resource = '__EFMigrationsLock', @LockOwner = 'Session', @LockMode = 'Exclusive';
+SELECT @result
+2025-10-12 19:09:08.974 +03:00 [INF] Executed DbCommand (1ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+IF OBJECT_ID(N'[__EFMigrationsHistory]') IS NULL
+BEGIN
+    CREATE TABLE [__EFMigrationsHistory] (
+        [MigrationId] nvarchar(150) NOT NULL,
+        [ProductVersion] nvarchar(32) NOT NULL,
+        CONSTRAINT [PK___EFMigrationsHistory] PRIMARY KEY ([MigrationId])
+    );
+END;
+2025-10-12 19:09:08.982 +03:00 [INF] Executed DbCommand (0ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT 1
+2025-10-12 19:09:08.983 +03:00 [INF] Executed DbCommand (0ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT OBJECT_ID(N'[__EFMigrationsHistory]');
+2025-10-12 19:09:08.985 +03:00 [INF] Executed DbCommand (1ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT [MigrationId], [ProductVersion]
+FROM [__EFMigrationsHistory]
+ORDER BY [MigrationId];
+2025-10-12 19:09:08.992 +03:00 [INF] Applying migration '20251012160556_AddTransactionTypeInWalletTransaction'.
+2025-10-12 19:09:09.030 +03:00 [ERR] Failed executing DbCommand (17ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+DECLARE @var sysname;
+SELECT @var = [d].[name]
+FROM [sys].[default_constraints] [d]
+INNER JOIN [sys].[columns] [c] ON [d].[parent_column_id] = [c].[column_id] AND [d].[parent_object_id] = [c].[object_id]
+WHERE ([d].[parent_object_id] = OBJECT_ID(N'[WalletTransactions]') AND [c].[name] = N'Type');
+IF @var IS NOT NULL EXEC(N'ALTER TABLE [WalletTransactions] DROP CONSTRAINT [' + @var + '];');
+ALTER TABLE [WalletTransactions] ALTER COLUMN [Type] int NOT NULL;
+2025-10-12 19:12:56.636 +03:00 [INF] User profile is available. Using 'C:\Users\omarm\AppData\Local\ASP.NET\DataProtection-Keys' as key repository and Windows DPAPI to encrypt keys at rest.
+2025-10-12 19:13:04.558 +03:00 [WRN] No store type was specified for the decimal property 'Balance' on entity type 'Wallet'. This will cause values to be silently truncated if they do not fit in the default precision and scale. Explicitly specify the SQL server column type that can accommodate all the values in 'OnModelCreating' using 'HasColumnType', specify precision and scale using 'HasPrecision', or configure a value converter using 'HasConversion'.
+2025-10-12 19:13:04.599 +03:00 [WRN] No store type was specified for the decimal property 'Amount' on entity type 'WalletTransaction'. This will cause values to be silently truncated if they do not fit in the default precision and scale. Explicitly specify the SQL server column type that can accommodate all the values in 'OnModelCreating' using 'HasColumnType', specify precision and scale using 'HasPrecision', or configure a value converter using 'HasConversion'.
+2025-10-12 19:13:05.031 +03:00 [INF] Executed DbCommand (14ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT 1
+2025-10-12 19:13:05.041 +03:00 [INF] Acquiring an exclusive lock for migration application. See https://aka.ms/efcore-docs-migrations-lock for more information if this takes too long.
+2025-10-12 19:13:05.055 +03:00 [INF] Executed DbCommand (12ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+DECLARE @result int;
+EXEC @result = sp_getapplock @Resource = '__EFMigrationsLock', @LockOwner = 'Session', @LockMode = 'Exclusive';
+SELECT @result
+2025-10-12 19:13:05.108 +03:00 [INF] Executed DbCommand (1ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+IF OBJECT_ID(N'[__EFMigrationsHistory]') IS NULL
+BEGIN
+    CREATE TABLE [__EFMigrationsHistory] (
+        [MigrationId] nvarchar(150) NOT NULL,
+        [ProductVersion] nvarchar(32) NOT NULL,
+        CONSTRAINT [PK___EFMigrationsHistory] PRIMARY KEY ([MigrationId])
+    );
+END;
+2025-10-12 19:13:05.114 +03:00 [INF] Executed DbCommand (0ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT 1
+2025-10-12 19:13:05.115 +03:00 [INF] Executed DbCommand (0ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT OBJECT_ID(N'[__EFMigrationsHistory]');
+2025-10-12 19:13:05.118 +03:00 [INF] Executed DbCommand (1ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+SELECT [MigrationId], [ProductVersion]
+FROM [__EFMigrationsHistory]
+ORDER BY [MigrationId];
+2025-10-12 19:13:05.125 +03:00 [INF] Applying migration '20251012160556_AddTransactionTypeInWalletTransaction'.
+2025-10-12 19:13:05.169 +03:00 [INF] Executed DbCommand (26ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+DECLARE @var sysname;
+SELECT @var = [d].[name]
+FROM [sys].[default_constraints] [d]
+INNER JOIN [sys].[columns] [c] ON [d].[parent_column_id] = [c].[column_id] AND [d].[parent_object_id] = [c].[object_id]
+WHERE ([d].[parent_object_id] = OBJECT_ID(N'[WalletTransactions]') AND [c].[name] = N'Type');
+IF @var IS NOT NULL EXEC(N'ALTER TABLE [WalletTransactions] DROP CONSTRAINT [' + @var + '];');
+ALTER TABLE [WalletTransactions] ALTER COLUMN [Type] int NOT NULL;
+2025-10-12 19:13:05.176 +03:00 [INF] Executed DbCommand (6ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+ALTER TABLE [WalletTransactions] ADD [Description] nvarchar(max) NOT NULL DEFAULT N'';
+2025-10-12 19:13:05.177 +03:00 [INF] Executed DbCommand (1ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+INSERT INTO [__EFMigrationsHistory] ([MigrationId], [ProductVersion])
+VALUES (N'20251012160556_AddTransactionTypeInWalletTransaction', N'9.0.9');
+2025-10-12 19:13:05.179 +03:00 [INF] Executed DbCommand (1ms) [Parameters=[], CommandType='"Text"', CommandTimeout='30']
+DECLARE @result int;
+EXEC @result = sp_releaseapplock @Resource = '__EFMigrationsLock', @LockOwner = 'Session';
+SELECT @result
+2025-10-12 22:30:55.176 +03:00 [INF] User profile is available. Using 'C:\Users\omarm\AppData\Local\ASP.NET\DataProtection-Keys' as key repository and Windows DPAPI to encrypt keys at rest.
+2025-10-12 22:30:55.751 +03:00 [INF] Now listening on: https://localhost:7145
+2025-10-12 22:30:55.754 +03:00 [INF] Now listening on: http://localhost:5200
+2025-10-12 22:30:55.831 +03:00 [INF] Application started. Press Ctrl+C to shut down.
+2025-10-12 22:30:55.834 +03:00 [INF] Hosting environment: Development
+2025-10-12 22:30:55.836 +03:00 [INF] Content root path: C:\Users\omarm\OneDrive\Desktop\Digital-Wallet\Digital-Wallet
+2025-10-12 22:30:56.814 +03:00 [INF] Request starting HTTP/2 GET https://localhost:7145/_framework/aspnetcore-browser-refresh.js - null null
+2025-10-12 22:30:56.814 +03:00 [INF] Request starting HTTP/2 GET https://localhost:7145/_vs/browserLink - null null
+2025-10-12 22:30:56.852 +03:00 [INF] Request finished HTTP/2 GET https://localhost:7145/_framework/aspnetcore-browser-refresh.js - 200 16513 application/javascript; charset=utf-8 44.2124ms
+2025-10-12 22:30:57.235 +03:00 [INF] Request finished HTTP/2 GET https://localhost:7145/_vs/browserLink - 200 null text/javascript; charset=UTF-8 429.8754ms
+2025-10-12 22:30:57.409 +03:00 [INF] Request starting HTTP/2 GET https://localhost:7145/openapi/v1.json - null null
+2025-10-12 22:30:57.751 +03:00 [INF] Executing endpoint 'HTTP: GET /openapi/{documentName}.json'
+2025-10-12 22:30:58.305 +03:00 [INF] Executed endpoint 'HTTP: GET /openapi/{documentName}.json'
+2025-10-12 22:30:58.316 +03:00 [INF] Request finished HTTP/2 GET https://localhost:7145/openapi/v1.json - 200 null application/json;charset=utf-8 907.7667ms
+2025-10-12 22:31:39.012 +03:00 [INF] Request starting HTTP/2 POST https://localhost:7145/api/Auth/register - application/json 129
+2025-10-12 22:31:39.106 +03:00 [INF] Executing endpoint 'Digital_Wallet.Controllers.AuthController.RegisterAsync (Digital-Wallet)'
+2025-10-12 22:31:39.206 +03:00 [INF] Route matched with {action = "Register", controller = "Auth"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] RegisterAsync(Application.DTOs.RegisterDto) on controller Digital_Wallet.Controllers.AuthController (Digital-Wallet).
+2025-10-12 22:31:41.053 +03:00 [WRN] No store type was specified for the decimal property 'Balance' on entity type 'Wallet'. This will cause values to be silently truncated if they do not fit in the default precision and scale. Explicitly specify the SQL server column type that can accommodate all the values in 'OnModelCreating' using 'HasColumnType', specify precision and scale using 'HasPrecision', or configure a value converter using 'HasConversion'.
+2025-10-12 22:31:41.060 +03:00 [WRN] No store type was specified for the decimal property 'Amount' on entity type 'WalletTransaction'. This will cause values to be silently truncated if they do not fit in the default precision and scale. Explicitly specify the SQL server column type that can accommodate all the values in 'OnModelCreating' using 'HasColumnType', specify precision and scale using 'HasPrecision', or configure a value converter using 'HasConversion'.
+2025-10-12 22:31:43.089 +03:00 [INF] Executed DbCommand (196ms) [Parameters=[@__normalizedEmail_0='?' (Size = 256)], CommandType='"Text"', CommandTimeout='30']
+SELECT TOP(2) [a].[Id], [a].[AccessFailedCount], [a].[ConcurrencyStamp], [a].[Email], [a].[EmailConfirmed], [a].[FirstName], [a].[LastName], [a].[LockoutEnabled], [a].[LockoutEnd], [a].[NormalizedEmail], [a].[NormalizedUserName], [a].[PasswordHash], [a].[PhoneNumber], [a].[PhoneNumberConfirmed], [a].[SecurityStamp], [a].[TwoFactorEnabled], [a].[UserName]
+FROM [AspNetUsers] AS [a]
+WHERE [a].[NormalizedEmail] = @__normalizedEmail_0
+2025-10-12 22:31:43.222 +03:00 [INF] Executed DbCommand (8ms) [Parameters=[@__normalizedUserName_0='?' (Size = 256)], CommandType='"Text"', CommandTimeout='30']
+SELECT TOP(1) [a].[Id], [a].[AccessFailedCount], [a].[ConcurrencyStamp], [a].[Email], [a].[EmailConfirmed], [a].[FirstName], [a].[LastName], [a].[LockoutEnabled], [a].[LockoutEnd], [a].[NormalizedEmail], [a].[NormalizedUserName], [a].[PasswordHash], [a].[PhoneNumber], [a].[PhoneNumberConfirmed], [a].[SecurityStamp], [a].[TwoFactorEnabled], [a].[UserName]
+FROM [AspNetUsers] AS [a]
+WHERE [a].[NormalizedUserName] = @__normalizedUserName_0
+2025-10-12 22:31:43.462 +03:00 [INF] Executed DbCommand (1ms) [Parameters=[@__normalizedUserName_0='?' (Size = 256)], CommandType='"Text"', CommandTimeout='30']
+SELECT TOP(1) [a].[Id], [a].[AccessFailedCount], [a].[ConcurrencyStamp], [a].[Email], [a].[EmailConfirmed], [a].[FirstName], [a].[LastName], [a].[LockoutEnabled], [a].[LockoutEnd], [a].[NormalizedEmail], [a].[NormalizedUserName], [a].[PasswordHash], [a].[PhoneNumber], [a].[PhoneNumberConfirmed], [a].[SecurityStamp], [a].[TwoFactorEnabled], [a].[UserName]
+FROM [AspNetUsers] AS [a]
+WHERE [a].[NormalizedUserName] = @__normalizedUserName_0
+2025-10-12 22:31:43.936 +03:00 [INF] Executed DbCommand (15ms) [Parameters=[@p0='?' (Size = 450), @p1='?' (DbType = Int32), @p2='?' (Size = 4000), @p3='?' (Size = 256), @p4='?' (DbType = Boolean), @p5='?' (Size = 4000), @p6='?' (Size = 4000), @p7='?' (DbType = Boolean), @p8='?' (DbType = DateTimeOffset), @p9='?' (Size = 256), @p10='?' (Size = 256), @p11='?' (Size = 4000), @p12='?' (Size = 4000), @p13='?' (DbType = Boolean), @p14='?' (Size = 4000), @p15='?' (DbType = Boolean), @p16='?' (Size = 256)], CommandType='"Text"', CommandTimeout='30']
+SET IMPLICIT_TRANSACTIONS OFF;
+SET NOCOUNT ON;
+INSERT INTO [AspNetUsers] ([Id], [AccessFailedCount], [ConcurrencyStamp], [Email], [EmailConfirmed], [FirstName], [LastName], [LockoutEnabled], [LockoutEnd], [NormalizedEmail], [NormalizedUserName], [PasswordHash], [PhoneNumber], [PhoneNumberConfirmed], [SecurityStamp], [TwoFactorEnabled], [UserName])
+VALUES (@p0, @p1, @p2, @p3, @p4, @p5, @p6, @p7, @p8, @p9, @p10, @p11, @p12, @p13, @p14, @p15, @p16);
+2025-10-12 22:31:44.017 +03:00 [INF] Executed DbCommand (8ms) [Parameters=[@__normalizedRoleName_0='?' (Size = 256)], CommandType='"Text"', CommandTimeout='30']
+SELECT TOP(2) [a].[Id], [a].[ConcurrencyStamp], [a].[Name], [a].[NormalizedName]
+FROM [AspNetRoles] AS [a]
+WHERE [a].[NormalizedName] = @__normalizedRoleName_0
+2025-10-12 22:31:44.115 +03:00 [INF] Executed DbCommand (4ms) [Parameters=[@__p_0='?' (Size = 450), @__p_1='?' (Size = 450)], CommandType='"Text"', CommandTimeout='30']
+SELECT TOP(1) [a].[UserId], [a].[RoleId]
+FROM [AspNetUserRoles] AS [a]
+WHERE [a].[UserId] = @__p_0 AND [a].[RoleId] = @__p_1
+2025-10-12 22:31:44.133 +03:00 [INF] Executed DbCommand (1ms) [Parameters=[@__normalizedRoleName_0='?' (Size = 256)], CommandType='"Text"', CommandTimeout='30']
+SELECT TOP(2) [a].[Id], [a].[ConcurrencyStamp], [a].[Name], [a].[NormalizedName]
+FROM [AspNetRoles] AS [a]
+WHERE [a].[NormalizedName] = @__normalizedRoleName_0
+2025-10-12 22:31:44.158 +03:00 [INF] Executed DbCommand (1ms) [Parameters=[@__normalizedUserName_0='?' (Size = 256)], CommandType='"Text"', CommandTimeout='30']
+SELECT TOP(1) [a].[Id], [a].[AccessFailedCount], [a].[ConcurrencyStamp], [a].[Email], [a].[EmailConfirmed], [a].[FirstName], [a].[LastName], [a].[LockoutEnabled], [a].[LockoutEnd], [a].[NormalizedEmail], [a].[NormalizedUserName], [a].[PasswordHash], [a].[PhoneNumber], [a].[PhoneNumberConfirmed], [a].[SecurityStamp], [a].[TwoFactorEnabled], [a].[UserName]
+FROM [AspNetUsers] AS [a]
+WHERE [a].[NormalizedUserName] = @__normalizedUserName_0
+2025-10-12 22:31:44.243 +03:00 [INF] Executed DbCommand (24ms) [Parameters=[@p0='?' (Size = 450), @p1='?' (Size = 450), @p18='?' (Size = 450), @p2='?' (DbType = Int32), @p3='?' (Size = 4000), @p19='?' (Size = 4000), @p4='?' (Size = 256), @p5='?' (DbType = Boolean), @p6='?' (Size = 4000), @p7='?' (Size = 4000), @p8='?' (DbType = Boolean), @p9='?' (DbType = DateTimeOffset), @p10='?' (Size = 256), @p11='?' (Size = 256), @p12='?' (Size = 4000), @p13='?' (Size = 4000), @p14='?' (DbType = Boolean), @p15='?' (Size = 4000), @p16='?' (DbType = Boolean), @p17='?' (Size = 256)], CommandType='"Text"', CommandTimeout='30']
+SET NOCOUNT ON;
+INSERT INTO [AspNetUserRoles] ([RoleId], [UserId])
+VALUES (@p0, @p1);
+UPDATE [AspNetUsers] SET [AccessFailedCount] = @p2, [ConcurrencyStamp] = @p3, [Email] = @p4, [EmailConfirmed] = @p5, [FirstName] = @p6, [LastName] = @p7, [LockoutEnabled] = @p8, [LockoutEnd] = @p9, [NormalizedEmail] = @p10, [NormalizedUserName] = @p11, [PasswordHash] = @p12, [PhoneNumber] = @p13, [PhoneNumberConfirmed] = @p14, [SecurityStamp] = @p15, [TwoFactorEnabled] = @p16, [UserName] = @p17
+OUTPUT 1
+WHERE [Id] = @p18 AND [ConcurrencyStamp] = @p19;
+2025-10-12 22:31:44.449 +03:00 [INF] Executed DbCommand (7ms) [Parameters=[@__user_Id_0='?' (Size = 450)], CommandType='"Text"', CommandTimeout='30']
+SELECT [a].[Id], [a].[ClaimType], [a].[ClaimValue], [a].[UserId]
+FROM [AspNetUserClaims] AS [a]
+WHERE [a].[UserId] = @__user_Id_0
+2025-10-12 22:31:44.551 +03:00 [INF] Executed DbCommand (11ms) [Parameters=[@__userId_0='?' (Size = 450)], CommandType='"Text"', CommandTimeout='30']
+SELECT [a0].[Name]
+FROM [AspNetUserRoles] AS [a]
+INNER JOIN [AspNetRoles] AS [a0] ON [a].[RoleId] = [a0].[Id]
+WHERE [a].[UserId] = @__userId_0
+2025-10-12 22:31:44.689 +03:00 [INF] Executing OkObjectResult, writing value of type 'Domain.Entities.AuthModel'.
+2025-10-12 22:31:44.740 +03:00 [INF] Executed action Digital_Wallet.Controllers.AuthController.RegisterAsync (Digital-Wallet) in 5507.5074ms
+2025-10-12 22:31:44.750 +03:00 [INF] Executed endpoint 'Digital_Wallet.Controllers.AuthController.RegisterAsync (Digital-Wallet)'
+2025-10-12 22:31:44.792 +03:00 [INF] Request finished HTTP/2 POST https://localhost:7145/api/Auth/register - 200 null application/json; charset=utf-8 5780.3997ms
+2025-10-12 22:32:47.530 +03:00 [INF] Request starting HTTP/2 POST https://localhost:7145/api/Wallet/add-money - application/json 96
+2025-10-12 22:32:47.595 +03:00 [INF] Executing endpoint 'Digital_Wallet.Controllers.WalletController.AddMoney (Digital-Wallet)'
+2025-10-12 22:32:47.616 +03:00 [INF] Route matched with {action = "AddMoney", controller = "Wallet"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] AddMoney(AddMoneyRequst) on controller Digital_Wallet.Controllers.WalletController (Digital-Wallet).
+2025-10-12 22:32:47.679 +03:00 [INF] Addedmoney Started for UserId=08a8a454-0673-446e-92e2-2274811750c7, Amount=1000000
+2025-10-12 22:32:47.976 +03:00 [INF] Executed DbCommand (19ms) [Parameters=[@__request_UserId_0='?' (Size = 450)], CommandType='"Text"', CommandTimeout='30']
+SELECT [w1].[Id], [w1].[Balance], [w1].[UserId], [w0].[Id], [w0].[Amount], [w0].[Description], [w0].[ProviderReferance], [w0].[TransactionDate], [w0].[Type], [w0].[WalletId]
+FROM (
+    SELECT TOP(1) [w].[Id], [w].[Balance], [w].[UserId]
+    FROM [Wallets] AS [w]
+    WHERE [w].[UserId] = @__request_UserId_0
+) AS [w1]
+LEFT JOIN [WalletTransactions] AS [w0] ON [w1].[Id] = [w0].[WalletId]
+ORDER BY [w1].[Id]
+2025-10-12 22:32:48.203 +03:00 [INF] Executed DbCommand (20ms) [Parameters=[@p0='?' (DbType = Guid), @p1='?' (Precision = 18) (Scale = 2) (DbType = Decimal), @p2='?' (Size = 450), @p3='?' (DbType = Guid), @p4='?' (Precision = 18) (Scale = 2) (DbType = Decimal), @p5='?' (Size = 4000), @p6='?' (Size = 4000), @p7='?' (DbType = DateTime2), @p8='?' (DbType = Int32), @p9='?' (DbType = Guid)], CommandType='"Text"', CommandTimeout='30']
+SET NOCOUNT ON;
+INSERT INTO [Wallets] ([Id], [Balance], [UserId])
+VALUES (@p0, @p1, @p2);
+INSERT INTO [WalletTransactions] ([Id], [Amount], [Description], [ProviderReferance], [TransactionDate], [Type], [WalletId])
+VALUES (@p3, @p4, @p5, @p6, @p7, @p8, @p9);
+2025-10-12 22:32:48.224 +03:00 [INF] Addedmoney Completed for UserId=08a8a454-0673-446e-92e2-2274811750c7, New Balance=1000000, TransactionId ={ TransactionId}
+2025-10-12 22:32:48.233 +03:00 [INF] Executing OkObjectResult, writing value of type 'Application.DTOs.WalletDto+AddMoneyResponse'.
+2025-10-12 22:32:48.245 +03:00 [INF] Executed action Digital_Wallet.Controllers.WalletController.AddMoney (Digital-Wallet) in 615.0133ms
+2025-10-12 22:32:48.251 +03:00 [INF] Executed endpoint 'Digital_Wallet.Controllers.WalletController.AddMoney (Digital-Wallet)'
+2025-10-12 22:32:48.257 +03:00 [INF] Request finished HTTP/2 POST https://localhost:7145/api/Wallet/add-money - 200 null application/json; charset=utf-8 727.4477ms
+2025-10-12 22:33:33.878 +03:00 [INF] Request starting HTTP/2 POST https://localhost:7145/api/Wallet/transfer - application/json 163
+2025-10-12 22:33:33.904 +03:00 [INF] Executing endpoint 'Digital_Wallet.Controllers.WalletController.Transfer (Digital-Wallet)'
+2025-10-12 22:33:33.920 +03:00 [INF] Route matched with {action = "Transfer", controller = "Wallet"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] Transfer(TransferRequest) on controller Digital_Wallet.Controllers.WalletController (Digital-Wallet).
+2025-10-12 22:33:33.959 +03:00 [INF] Transfer initiated : 08a8a454-0673-446e-92e2-2274811750c7 -> a79dcceb-7d3f-427b-ace8-bf275daf6939, Amount=500
+2025-10-12 22:33:34.090 +03:00 [INF] Executed DbCommand (23ms) [Parameters=[@__request_SenderUserId_0='?' (Size = 450)], CommandType='"Text"', CommandTimeout='30']
+SELECT [w1].[Id], [w1].[Balance], [w1].[UserId], [w0].[Id], [w0].[Amount], [w0].[Description], [w0].[ProviderReferance], [w0].[TransactionDate], [w0].[Type], [w0].[WalletId]
+FROM (
+    SELECT TOP(1) [w].[Id], [w].[Balance], [w].[UserId]
+    FROM [Wallets] AS [w]
+    WHERE [w].[UserId] = @__request_SenderUserId_0
+) AS [w1]
+LEFT JOIN [WalletTransactions] AS [w0] ON [w1].[Id] = [w0].[WalletId]
+ORDER BY [w1].[Id]
+2025-10-12 22:33:34.175 +03:00 [INF] Executed DbCommand (10ms) [Parameters=[@__request_ReciverUserId_0='?' (Size = 450)], CommandType='"Text"', CommandTimeout='30']
+SELECT [w1].[Id], [w1].[Balance], [w1].[UserId], [w0].[Id], [w0].[Amount], [w0].[Description], [w0].[ProviderReferance], [w0].[TransactionDate], [w0].[Type], [w0].[WalletId]
+FROM (
+    SELECT TOP(1) [w].[Id], [w].[Balance], [w].[UserId]
+    FROM [Wallets] AS [w]
+    WHERE [w].[UserId] = @__request_ReciverUserId_0
+) AS [w1]
+LEFT JOIN [WalletTransactions] AS [w0] ON [w1].[Id] = [w0].[WalletId]
+ORDER BY [w1].[Id]
+2025-10-12 22:33:34.269 +03:00 [INF] Executed DbCommand (19ms) [Parameters=[@p0='?' (DbType = Guid), @p1='?' (Precision = 18) (Scale = 2) (DbType = Decimal), @p2='?' (Size = 4000), @p3='?' (Size = 4000), @p4='?' (DbType = DateTime2), @p5='?' (DbType = Int32), @p6='?' (DbType = Guid), @p7='?' (DbType = Guid), @p8='?' (Precision = 18) (Scale = 2) (DbType = Decimal), @p9='?' (Size = 4000), @p10='?' (Size = 4000), @p11='?' (DbType = DateTime2), @p12='?' (DbType = Int32), @p13='?' (DbType = Guid), @p15='?' (DbType = Guid), @p14='?' (Precision = 18) (Scale = 2) (DbType = Decimal), @p17='?' (DbType = Guid), @p16='?' (Precision = 18) (Scale = 2) (DbType = Decimal)], CommandType='"Text"', CommandTimeout='30']
+SET NOCOUNT ON;
+INSERT INTO [WalletTransactions] ([Id], [Amount], [Description], [ProviderReferance], [TransactionDate], [Type], [WalletId])
+VALUES (@p0, @p1, @p2, @p3, @p4, @p5, @p6),
+(@p7, @p8, @p9, @p10, @p11, @p12, @p13);
+UPDATE [Wallets] SET [Balance] = @p14
+OUTPUT 1
+WHERE [Id] = @p15;
+UPDATE [Wallets] SET [Balance] = @p16
+OUTPUT 1
+WHERE [Id] = @p17;
+2025-10-12 22:33:34.286 +03:00 [INF] Transfer successful Ref=TRF_bfb0553f-1a02-4359-a6c4-5d29365bae13, Sender=08a8a454-0673-446e-92e2-2274811750c7, Receiver=a79dcceb-7d3f-427b-ace8-bf275daf6939, Amount=500
+2025-10-12 22:33:34.296 +03:00 [INF] Executing OkObjectResult, writing value of type 'Application.DTOs.WalletDto+TransferResponse'.
+2025-10-12 22:33:34.306 +03:00 [INF] Executed action Digital_Wallet.Controllers.WalletController.Transfer (Digital-Wallet) in 377.1827ms
+2025-10-12 22:33:34.311 +03:00 [INF] Executed endpoint 'Digital_Wallet.Controllers.WalletController.Transfer (Digital-Wallet)'
+2025-10-12 22:33:34.316 +03:00 [INF] Request finished HTTP/2 POST https://localhost:7145/api/Wallet/transfer - 200 null application/json; charset=utf-8 451.8432ms
+2025-10-12 22:34:14.578 +03:00 [INF] Request starting HTTP/2 POST https://localhost:7145/api/Wallet/transfer - application/json 161
+2025-10-12 22:34:14.603 +03:00 [INF] Executing endpoint 'Digital_Wallet.Controllers.WalletController.Transfer (Digital-Wallet)'
+2025-10-12 22:34:14.605 +03:00 [INF] Route matched with {action = "Transfer", controller = "Wallet"}. Executing controller action with signature System.Threading.Tasks.Task`1[Microsoft.AspNetCore.Mvc.IActionResult] Transfer(TransferRequest) on controller Digital_Wallet.Controllers.WalletController (Digital-Wallet).
+2025-10-12 22:34:14.613 +03:00 [INF] Transfer initiated : 08a8a454-0673-446e-92e2-2274811750c7 -> a79dcceb-7d3f-427b-ace8-bf275daf6939, Amount=1
+2025-10-12 22:34:14.639 +03:00 [INF] Executed DbCommand (17ms) [Parameters=[@__request_SenderUserId_0='?' (Size = 450)], CommandType='"Text"', CommandTimeout='30']
+SELECT [w1].[Id], [w1].[Balance], [w1].[UserId], [w0].[Id], [w0].[Amount], [w0].[Description], [w0].[ProviderReferance], [w0].[TransactionDate], [w0].[Type], [w0].[WalletId]
+FROM (
+    SELECT TOP(1) [w].[Id], [w].[Balance], [w].[UserId]
+    FROM [Wallets] AS [w]
+    WHERE [w].[UserId] = @__request_SenderUserId_0
+) AS [w1]
+LEFT JOIN [WalletTransactions] AS [w0] ON [w1].[Id] = [w0].[WalletId]
+ORDER BY [w1].[Id]
+2025-10-12 22:34:14.663 +03:00 [INF] Executed DbCommand (9ms) [Parameters=[@__request_ReciverUserId_0='?' (Size = 450)], CommandType='"Text"', CommandTimeout='30']
+SELECT [w1].[Id], [w1].[Balance], [w1].[UserId], [w0].[Id], [w0].[Amount], [w0].[Description], [w0].[ProviderReferance], [w0].[TransactionDate], [w0].[Type], [w0].[WalletId]
+FROM (
+    SELECT TOP(1) [w].[Id], [w].[Balance], [w].[UserId]
+    FROM [Wallets] AS [w]
+    WHERE [w].[UserId] = @__request_ReciverUserId_0
+) AS [w1]
+LEFT JOIN [WalletTransactions] AS [w0] ON [w1].[Id] = [w0].[WalletId]
+ORDER BY [w1].[Id]
+2025-10-12 22:34:14.697 +03:00 [INF] Executed DbCommand (20ms) [Parameters=[@p0='?' (DbType = Guid), @p1='?' (Precision = 18) (Scale = 2) (DbType = Decimal), @p2='?' (Size = 4000), @p3='?' (Size = 4000), @p4='?' (DbType = DateTime2), @p5='?' (DbType = Int32), @p6='?' (DbType = Guid), @p7='?' (DbType = Guid), @p8='?' (Precision = 18) (Scale = 2) (DbType = Decimal), @p9='?' (Size = 4000), @p10='?' (Size = 4000), @p11='?' (DbType = DateTime2), @p12='?' (DbType = Int32), @p13='?' (DbType = Guid), @p15='?' (DbType = Guid), @p14='?' (Precision = 18) (Scale = 2) (DbType = Decimal), @p17='?' (DbType = Guid), @p16='?' (Precision = 18) (Scale = 2) (DbType = Decimal)], CommandType='"Text"', CommandTimeout='30']
+SET NOCOUNT ON;
+INSERT INTO [WalletTransactions] ([Id], [Amount], [Description], [ProviderReferance], [TransactionDate], [Type], [WalletId])
+VALUES (@p0, @p1, @p2, @p3, @p4, @p5, @p6),
+(@p7, @p8, @p9, @p10, @p11, @p12, @p13);
+UPDATE [Wallets] SET [Balance] = @p14
+OUTPUT 1
+WHERE [Id] = @p15;
+UPDATE [Wallets] SET [Balance] = @p16
+OUTPUT 1
+WHERE [Id] = @p17;
+2025-10-12 22:34:14.714 +03:00 [INF] Transfer successful Ref=TRF_b994acee-6c18-4723-a5c8-d5b9ad824256, Sender=08a8a454-0673-446e-92e2-2274811750c7, Receiver=a79dcceb-7d3f-427b-ace8-bf275daf6939, Amount=1
+2025-10-12 22:34:14.723 +03:00 [INF] Executing OkObjectResult, writing value of type 'Application.DTOs.WalletDto+TransferResponse'.
+2025-10-12 22:34:14.730 +03:00 [INF] Executed action Digital_Wallet.Controllers.WalletController.Transfer (Digital-Wallet) in 121.2038ms
+2025-10-12 22:34:14.735 +03:00 [INF] Executed endpoint 'Digital_Wallet.Controllers.WalletController.Transfer (Digital-Wallet)'
+2025-10-12 22:34:14.738 +03:00 [INF] Request finished HTTP/2 POST https://localhost:7145/api/Wallet/transfer - 200 null application/json; charset=utf-8 160.3609ms
