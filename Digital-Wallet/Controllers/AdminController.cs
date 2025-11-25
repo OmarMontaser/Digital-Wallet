@@ -4,7 +4,7 @@ using Microsoft.AspNetCore.Mvc;
 
 namespace Digital_Wallet.Controllers
 {
-    //[Authorize(Roles = "Admin")]
+    [Authorize(Roles = "Admin")]
     [ApiController]
     [Route("api/[controller]")]
     public class AdminController : ControllerBase

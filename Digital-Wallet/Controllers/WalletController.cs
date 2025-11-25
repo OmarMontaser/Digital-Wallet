@@ -18,7 +18,7 @@ namespace Digital_Wallet.Controllers
         }
 
         [HttpPost("add-money")]
-        //[Authorize("User")]
+        [Authorize("User")]
         public async Task<IActionResult> AddMoney([FromBody] AddMoneyRequst req)
         {
             var response = await _walletService.AddMoneyAsync(req);
@@ -26,7 +26,7 @@ namespace Digital_Wallet.Controllers
         }
 
         [HttpPost("transfer")]
-        //[Authorize]
+        [Authorize]
 
         public async Task<IActionResult> Transfer([FromBody] TransferRequest request)
         {
@@ -36,7 +36,7 @@ namespace Digital_Wallet.Controllers
 
 
         [HttpPost("withdraw")]
-        //[Authorize]
+        [Authorize]
         public async Task<IActionResult> Withdraw([FromBody] WithdrawRequest request)
         {
             var result = await _walletService.WithdrawAsync(request);
@@ -44,7 +44,7 @@ namespace Digital_Wallet.Controllers
         }
         
         [HttpGet("balance")]
-        //[Authorize]
+        [Authorize]
         public async Task<IActionResult> GetBalance()
         {
             var userId = User.FindFirst(ClaimTypes.NameIdentifier)?.Value;
@@ -58,7 +58,7 @@ namespace Digital_Wallet.Controllers
 
 
         [HttpGet("transactionHistory")]
-        //[Authorize]
+        [Authorize]
         public async Task<IActionResult> GetTransactionHistory([FromQuery] TransactionFilterDto filter)
         {
             var userId = User.FindFirst(ClaimTypes.NameIdentifier)?.Value;
