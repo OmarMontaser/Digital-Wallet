@@ -156,22 +156,34 @@ https://localhost:<port>/swagger
 Swagger is fully enabled for testing.
 
 📌 API Endpoints Overview
+
 👤 Authentication
 Method	Endpoint	Description
 POST	/api/auth/register	Register new user
+
 POST	/api/auth/login	Login & receive JWT
+
 POST	/api/auth/refresh-token	Refresh expired token
+
 💳 Wallet
 Method	Endpoint	Description
 GET	/api/wallet/balance	Get user balance
+
 POST	/api/wallet/add	Add money to wallet
+
 POST	/api/wallet/transfer	Transfer money to another user
+
 GET	/api/wallet/transactions	Transaction history
+
 🛑 Admin
 Method	Endpoint	Description
+
 GET	/api/admin/users	List users
+
 GET	/api/admin/user/{id}/transactions	Get user transactions
+
 GET	/api/admin/user/{id}/wallet	Get user wallet details
+
 🛡️ Security Highlights
 
 All passwords hashed using ASP.NET Identity
@@ -187,8 +199,5 @@ Protection from replay attacks on transactions
 Daily & Monthly transfer limits
 
 Sensitive data stored in User Secrets / Environment Variables
-
-
-📌 API documentation in Markdown
 📌 A full ERD diagram for your database
 📌 A Postman collection for all endpoints
