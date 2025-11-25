@@ -183,3 +183,14 @@ Protection from replay attacks on transactions
 
 Daily & Monthly transfer limits
 
+
+
+<img width="1886" height="597" alt="Screenshot (24)" src="https://github.com/user-attachments/assets/c3766f8d-5dc3-4728-903a-31d716e02d4c" />
+
+
+<img width="1898" height="455" alt="Screenshot (25)" src="https://github.com/user-attachments/assets/3377e4ad-22b6-4c3c-994e-2e5719ff496f" />
+
+
+
+
+
